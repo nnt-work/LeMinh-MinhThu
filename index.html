@@ -562,6 +562,12 @@ dialog[open]:not(#viewer){animation:toastIn .45s var(--ux-spring)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
+/* Remove tracking parameters added by external link redirects from the address bar. */
+(()=>{
+  const u=new URL(location.href);
+  [...u.searchParams.keys()].filter(k=>k.toLowerCase().startsWith('utm_')).forEach(k=>u.searchParams.delete(k));
+  if(u.href!==location.href)history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+})();
 const DRIVE_API='https://script.google.com/macros/s/AKfycbyVmUjASqfBmJCcYBrH6fx2GEYg4NCVTJqBXtVBFBuaum2q9pvltW0rcdIPRrWTfnwLTA/exec';
 const IMG=/\.(jpe?g|png|webp|gif|bmp|tiff?|heic|heif|avif)$/i, VID=/\.(mp4|m4v|mov|webm|mkv|avi|mpe?g|3gp)$/i;
 const $=s=>document.querySelector(s), el=(t,p={})=>Object.assign(document.createElement(t),p);
@@ -631,7 +637,15 @@ function open(i){
   const mediaUrl=video?src(f):thumb(f);
   $('#viewer').style.setProperty('--amb',video?'none':`url("${mediaUrl}")`);$('#name').textContent=base(f);$('#dl').href=src(f);$('#dl').download=base(f);$('#tools').replaceChildren();
   const m=video?el('video',{src:mediaUrl,controls:true,autoplay:true,playsInline:true}):el('img',{src:mediaUrl,alt:base(f),className:'fit'});
-  m.onerror=()=>$('#stage').replaceChildren(el('p',{textContent:'Chưa xem được: trình duyệt không hỗ trợ định dạng này.'}));
+  if(!video){
+    m.onerror=()=>{
+      if(m.dataset.fallbackTried)return;
+      m.dataset.fallbackTried='1';
+      m.src=`https://lh3.googleusercontent.com/d/${f.id}=w2000`;
+    };
+  }else{
+    m.onerror=()=>$('#stage').replaceChildren(el('p',{textContent:'Không tải được video. Hãy thử tải file gốc.'}));
+  }
   $('#stage').replaceChildren(m);
   if(video){const s=el('select',{ariaLabel:'Tốc độ'});[.5,.75,1,1.25,1.5,2].forEach(x=>s.append(new Option(x+'x',x,x===1,x===1)));s.onchange=()=>m.playbackRate=+s.value;$('#tools').append(s)}
   else{let z=0;const zoom=v=>{z=v&&Math.min(8,Math.max(.05,v));m.classList.toggle('fit',!z);m.style.width=z?m.naturalWidth*z+'px':''};
