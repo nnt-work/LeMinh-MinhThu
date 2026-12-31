@@ -333,6 +333,32 @@ nav button,nav .btn{padding:5px 11px;font-size:.8rem}
   .topbar-inner>.row:last-child>#cats button:first-of-type{margin-left:0}
 }
 
+/* Definitive mobile theme-switch sizing: keep it in normal layout flow */
+@media(max-width:640px){
+  .topbar-inner>.row:first-child{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-auto-rows:40px;
+    align-items:center;
+  }
+  .topbar-inner>.row:first-child>.brand{grid-row:1;grid-column:1/-1}
+  .topbar-inner>.row:first-child>.u447{
+    grid-row:4;grid-column:2;
+    position:relative;display:flex;align-items:center;justify-content:center;
+    width:80px;height:34px;min-width:80px;overflow:visible;
+    justify-self:center;align-self:center;
+  }
+  .topbar-inner>.row:first-child>.u447 .u447-sc{
+    position:relative;left:auto;top:auto;
+    width:176px;height:74px;
+    transform:scale(.44);transform-origin:top left;
+    flex:none;
+  }
+  .topbar-inner>.row:first-child>.menu{grid-row:4;grid-column:1}
+  .topbar-inner>.row:first-child>.menu>summary{height:38px}
+  .topbar-inner>.row:last-child{margin-top:2px}
+  .topbar-inner>.row:last-child>#cats{position:relative;z-index:1}
+}
+
 /* Status Toast (Lucian #435 inspired) */
 #msg{
   position:fixed;right:16px;bottom:22px;z-index:85;max-width:min(380px,92vw);
