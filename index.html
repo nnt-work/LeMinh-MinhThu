@@ -84,17 +84,6 @@ main,.u419-hero{position:relative;z-index:1}
   padding:8px clamp(10px,2vw,22px);
   display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
 }
-/* Keep the complete desktop toolbar on one horizontal line. */
-.topbar-inner{max-width:none;width:100%;flex-wrap:nowrap;justify-content:flex-start;gap:8px;overflow-x:auto;scrollbar-width:none}
-.topbar-inner::-webkit-scrollbar{display:none}
-.topbar-inner>.row{display:contents}
-.topbar-inner .brand{flex:none;margin-right:10px;font-size:.94rem}
-.topbar-inner #cats{flex:none}
-.topbar-inner #q{flex:1 1 190px;min-width:130px;max-width:260px}
-.topbar-inner #dlBtn{flex:none}
-.topbar-inner .btn-sm{padding:5px 9px;font-size:.74rem}
-.topbar-inner .u447{flex:none}
-
 .brand{
   display:flex;align-items:center;gap:7px;
   font-weight:700;font-size:.96rem;letter-spacing:-.02em;white-space:nowrap;
@@ -289,11 +278,9 @@ nav button,nav .btn{padding:5px 11px;font-size:.8rem}
 @media(hover:none){.card :is(small,input){opacity:1}}
 @media(max-width:640px){
   .topbar{position:static}
-  .topbar-inner{padding:10px 12px;overflow-x:auto;justify-content:flex-start}
-  .topbar-inner>.row{display:contents}
-  .topbar-inner #q{flex:0 0 160px;min-width:160px}
-  .topbar-inner #cats{max-width:none}
+  .topbar-inner{padding:10px 12px}
   .top-actions{justify-content:flex-start}
+  #q{flex:1 1 100%}
   .size-ctrl input[type="range"]{width:84px}
   #stats{margin-left:0;width:100%}
 }
