@@ -526,7 +526,6 @@ dialog[open]:not(#viewer){animation:toastIn .45s var(--ux-spring)}
   <div class="bar">
     <span id="name"></span>
     <button id="share">Chia sẻ ảnh</button>
-    <button id="play" aria-pressed="false">Trình chiếu</button>
     <button id="full">Toàn màn hình</button>
     <a id="dl" class="btn primary">Tải xuống</a>
     <button id="close">Đóng</button>
@@ -732,11 +731,27 @@ theme(store('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':
 $('#theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 
 $('#close').onclick=()=>$('#viewer').close();
-let show=0;const slide=on=>{clearInterval(show);show=on?setInterval(()=>{if(!$('#stage video'))open(cur+1)},4000):0;$('#play').textContent=on?'Dừng chiếu':'Trình chiếu';$('#play').setAttribute('aria-pressed',on)};
-$('#play').onclick=()=>slide(!show);
-$('#viewer').onclose=()=>{slide(false);$('#stage').replaceChildren();if(document.fullscreenElement)document.exitFullscreen()};
+$('#viewer').onclose=()=>{$('#stage').replaceChildren();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
 $('#prev').onclick=()=>open(cur-1);$('#next').onclick=()=>open(cur+1);
-$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#viewer').requestFullscreen?.();
+const syncViewerFullscreen=()=>{
+  const active=document.fullscreenElement===$('#viewer');
+  $('#full').textContent=active?'Thoát toàn màn hình':'Toàn màn hình';
+  $('#full').setAttribute('aria-pressed',String(active));
+};
+document.addEventListener('fullscreenchange',syncViewerFullscreen);
+$('#full').onclick=async()=>{
+  try{
+    if(document.fullscreenElement){
+      if(document.fullscreenElement===$('#viewer'))await document.exitFullscreen();
+      else return;
+    }else if($('#viewer').open){
+      await $('#viewer').requestFullscreen();
+    }
+  }catch(e){
+    say('Trình duyệt không cho phép bật toàn màn hình. Hãy thử lại sau khi tương tác với trang.');
+  }
+  syncViewerFullscreen();
+};
 addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();$('#q').focus();$('#q').select();return}
   if(!$('#viewer').open||e.target.matches('video,select'))return;
