@@ -310,6 +310,9 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
 .bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px}
 #name{flex:1;min-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 #stage{flex:1;min-height:0;display:flex;overflow:auto}#stage>*{margin:auto}#stage .fit,#stage video{max-width:100%;max-height:100%}#stage iframe{width:min(100%,1100px);height: min(75vh,720px);min-height:360px;border:0;border-radius:10px;background:#000}
+:fullscreen #viewer[open]{box-sizing:border-box;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border:0;border-radius:0}
+:fullscreen #viewer[open] #stage{min-height:0}
+:fullscreen #viewer[open] #stage iframe{width:100%;height:100%;max-height:none}
 #info{padding:0 16px;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
 
 /* Video Modal */
@@ -739,21 +742,22 @@ const syncViewerFullscreen=()=>{
   $('#full').setAttribute('aria-pressed',String(active));
 };
 document.addEventListener('fullscreenchange',syncViewerFullscreen);
-$('#full').onclick=async()=>{
+$('#full').onclick=()=>{
   const viewer=$('#viewer');
-  try{
-    if(document.fullscreenElement){
-      await document.exitFullscreen();
-    }else if(viewer.open){
-      const target=viewer.requestFullscreen?viewer:document.documentElement;
-      await target.requestFullscreen();
-    }else{
-      say('Hãy mở ảnh hoặc video trước khi bật toàn màn hình.');
-    }
-  }catch(e){
-    say('Không bật được toàn màn hình. Hãy thử nhấn F11 hoặc kiểm tra quyền toàn màn hình của trình duyệt.');
+  if(document.fullscreenElement){
+    const result=document.exitFullscreen();
+    if(result&&result.catch)result.catch(()=>say('Không thể thoát chế độ toàn màn hình.'));
+    return;
   }
-  syncViewerFullscreen();
+  if(!viewer.open){say('Hãy mở ảnh hoặc video trước khi bật toàn màn hình.');return;}
+  const request=document.documentElement.requestFullscreen;
+  if(!request){say('Trình duyệt này không hỗ trợ toàn màn hình.');return;}
+  try{
+    const result=request.call(document.documentElement);
+    if(result&&result.catch)result.catch(()=>say('Trình duyệt đã chặn toàn màn hình. Hãy thử lại bằng nút này.'));
+  }catch(e){
+    say('Không bật được toàn màn hình. Hãy thử lại bằng nút này.');
+  }
 };
 addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();$('#q').focus();$('#q').select();return}
