@@ -634,7 +634,7 @@ function bar(){$('#selbar').hidden=!sel.size;$('#count').textContent=`Đã chọ
 function open(i){
   if(!view.length)return;cur=(i+view.length)%view.length;const f=view[cur],video=VID.test(f.path);
   const mediaUrl=video?src(f):thumb(f);
-  $('#viewer').style.setProperty('--amb',video?'none':`url("${mediaUrl}")`);$('#name').textContent=base(f);$('#dl').href=src(f);$('#dl').download=base(f);$('#tools').replaceChildren();
+  $('#viewer').style.setProperty('--amb',video?'none':`url("${mediaUrl}")`);$('#name').textContent=base(f);$('#dl').href=`https://drive.google.com/uc?export=download&id=${f.id}`;$('#dl').target='_blank';$('#dl').rel='noopener';$('#dl').removeAttribute('download');$('#tools').replaceChildren();
   const m=video
     ?el('iframe',{src:`https://drive.google.com/file/d/${f.id}/preview`,title:base(f),allow:'autoplay; encrypted-media; picture-in-picture',allowFullscreen:true,loading:'eager'})
     :el('img',{src:mediaUrl,alt:base(f),className:'fit'});
@@ -740,15 +740,18 @@ const syncViewerFullscreen=()=>{
 };
 document.addEventListener('fullscreenchange',syncViewerFullscreen);
 $('#full').onclick=async()=>{
+  const viewer=$('#viewer');
   try{
     if(document.fullscreenElement){
-      if(document.fullscreenElement===$('#viewer'))await document.exitFullscreen();
-      else return;
-    }else if($('#viewer').open){
-      await $('#viewer').requestFullscreen();
+      await document.exitFullscreen();
+    }else if(viewer.open){
+      const target=viewer.requestFullscreen?viewer:document.documentElement;
+      await target.requestFullscreen();
+    }else{
+      say('Hãy mở ảnh hoặc video trước khi bật toàn màn hình.');
     }
   }catch(e){
-    say('Trình duyệt không cho phép bật toàn màn hình. Hãy thử lại sau khi tương tác với trang.');
+    say('Không bật được toàn màn hình. Hãy thử nhấn F11 hoặc kiểm tra quyền toàn màn hình của trình duyệt.');
   }
   syncViewerFullscreen();
 };
