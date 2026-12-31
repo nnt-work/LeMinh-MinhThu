@@ -655,6 +655,108 @@ dialog[open]:not(#viewer){animation:toastIn .45s var(--ux-spring)}
   }
 }
 
+
+/* MOBILE HEADER — single authoritative layout override */
+@media only screen and (max-width: 700px) {
+  .topbar .topbar-inner {
+    display:flex!important; flex-direction:column!important;
+    align-items:stretch!important; gap:9px!important;
+    width:100%!important; max-width:none!important;
+    padding:10px 12px!important; box-sizing:border-box!important;
+  }
+  .topbar .topbar-inner > .row:first-child {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-areas:
+      "brand brand brand"
+      "video music1 music2"
+      "invite share full"
+      "display theme theme"!important;
+    grid-template-rows:auto 42px 42px 44px!important;
+    gap:7px!important; width:100%!important; min-width:0!important;
+    align-items:stretch!important; justify-items:stretch!important;
+  }
+  .topbar .topbar-inner > .row:first-child > .brand {
+    grid-area:brand!important; width:auto!important; margin:0!important;
+    justify-self:center!important; text-align:center!important;
+    white-space:nowrap!important;
+  }
+  #btnVideo{grid-area:video!important}
+  #btnMusic1{grid-area:music1!important}
+  #btnMusic2{grid-area:music2!important}
+  .topbar .topbar-inner > .row:first-child > a.btn{grid-area:invite!important}
+  #shareWeb{grid-area:share!important}
+  #dashFull{grid-area:full!important}
+  .topbar .topbar-inner > .row:first-child > .menu{
+    grid-area:display!important; width:100%!important; min-width:0!important;
+    justify-self:stretch!important; align-self:stretch!important;
+  }
+  .topbar .topbar-inner > .row:first-child > .menu > summary{
+    width:100%!important; height:42px!important; min-height:42px!important;
+    box-sizing:border-box!important; display:flex!important;
+    align-items:center!important; justify-content:center!important;
+    padding:0 5px!important; font-size:.76rem!important;
+  }
+  .topbar .topbar-inner > .row:first-child > .u447{
+    grid-area:theme!important; display:flex!important;
+    width:44px!important; height:44px!important; min-width:44px!important;
+    max-width:44px!important; padding:0!important; margin:0 0 0 4px!important;
+    overflow:visible!important; justify-self:start!important;
+    align-self:center!important; align-items:center!important; justify-content:center!important;
+    position:relative!important;
+  }
+  .topbar .topbar-inner > .row:first-child > .u447 > .u447-sc{
+    position:relative!important; inset:auto!important; left:auto!important; top:auto!important;
+    width:42px!important; height:42px!important; transform:none!important;
+    transform-origin:center!important;
+  }
+  .topbar .topbar-inner > .row:first-child > .u447 #theme,
+  .topbar .topbar-inner > .row:first-child > .u447 .u447-b{
+    position:relative!important; display:block!important;
+    width:42px!important; height:42px!important; min-width:42px!important;
+    max-width:42px!important; padding:0!important; margin:0!important;
+    border-radius:50%!important; overflow:hidden!important;
+    background:linear-gradient(145deg,#9f2638,#dc5265)!important;
+    border:1px solid rgba(255,215,220,.65)!important;
+    box-shadow:0 3px 12px rgba(159,38,56,.32)!important;
+  }
+  .topbar .topbar-inner > .row:first-child > .u447 #theme > *,
+  .topbar .topbar-inner > .row:first-child > .u447 .u447-b > *{
+    display:none!important;
+  }
+  .topbar .topbar-inner > .row:first-child > .u447 #theme::after{
+    content:"☾"!important; position:absolute!important; inset:0!important;
+    display:grid!important; place-items:center!important;
+    color:#fff!important; font:700 23px/1 system-ui,sans-serif!important;
+  }
+  .topbar .topbar-inner > .row:first-child > .u447 #theme[aria-checked="true"]::after{
+    content:"☀"!important; font-size:21px!important;
+  }
+  .topbar .topbar-inner > .row:last-child{
+    display:grid!important; grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:auto 42px!important; gap:8px!important;
+    width:100%!important; min-width:0!important; margin:0!important;
+  }
+  #cats{
+    grid-column:1/-1!important; grid-row:1!important;
+    display:flex!important; width:100%!important; max-width:100%!important;
+    min-width:0!important; box-sizing:border-box!important;
+    overflow-x:auto!important; overflow-y:hidden!important;
+    justify-content:flex-start!important; scrollbar-width:none!important;
+  }
+  #cats::-webkit-scrollbar{display:none!important}
+  #cats button{flex:0 0 auto!important}
+  #q{
+    grid-column:1!important; grid-row:2!important;
+    width:100%!important; min-width:0!important; max-width:none!important;
+    height:42px!important; box-sizing:border-box!important;
+  }
+  #dlBtn{
+    grid-column:2!important; grid-row:2!important;
+    height:42px!important; white-space:nowrap!important;
+  }
+}
+
 </style>
 </head>
 <body>
