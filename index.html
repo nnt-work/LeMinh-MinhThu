@@ -310,9 +310,9 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
 .bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px}
 #name{flex:1;min-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 #stage{flex:1;min-height:0;display:flex;overflow:auto}#stage>*{margin:auto}#stage .fit,#stage video{max-width:100%;max-height:100%}#stage iframe{width:min(100%,1100px);height: min(75vh,720px);min-height:360px;border:0;border-radius:10px;background:#000}
-:fullscreen #viewer[open]{box-sizing:border-box;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border:0;border-radius:0}
-:fullscreen #viewer[open] #stage{min-height:0}
-:fullscreen #viewer[open] #stage iframe{width:100%;height:100%;max-height:none}
+#viewer:fullscreen{box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#060608}
+#viewer:fullscreen #stage{min-height:0}
+#viewer:fullscreen #stage iframe{width:100%;height:100%;max-height:none}
 #info{padding:0 16px;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
 
 /* Video Modal */
@@ -639,7 +639,7 @@ function open(i){
   const mediaUrl=video?src(f):thumb(f);
   $('#viewer').style.setProperty('--amb',video?'none':`url("${mediaUrl}")`);$('#name').textContent=base(f);$('#dl').href=`https://drive.google.com/uc?export=download&id=${f.id}`;$('#dl').target='_blank';$('#dl').rel='noopener';$('#dl').removeAttribute('download');$('#tools').replaceChildren();
   const m=video
-    ?el('iframe',{src:`https://drive.google.com/file/d/${f.id}/preview`,title:base(f),allow:'autoplay; encrypted-media; picture-in-picture',allowFullscreen:true,loading:'eager'})
+    ?el('iframe',{src:`https://drive.google.com/file/d/${encodeURIComponent(f.id)}/preview`,title:base(f),allow:'autoplay; encrypted-media; picture-in-picture; fullscreen',allowFullscreen:true,loading:'eager',referrerPolicy:'no-referrer-when-downgrade'})
     :el('img',{src:mediaUrl,alt:base(f),className:'fit'});
   if(!video){
     m.onerror=()=>{
@@ -742,21 +742,19 @@ const syncViewerFullscreen=()=>{
   $('#full').setAttribute('aria-pressed',String(active));
 };
 document.addEventListener('fullscreenchange',syncViewerFullscreen);
-$('#full').onclick=()=>{
+$('#full').onclick=async()=>{
   const viewer=$('#viewer');
-  if(document.fullscreenElement){
-    const result=document.exitFullscreen();
-    if(result&&result.catch)result.catch(()=>say('Không thể thoát chế độ toàn màn hình.'));
-    return;
-  }
   if(!viewer.open){say('Hãy mở ảnh hoặc video trước khi bật toàn màn hình.');return;}
-  const request=document.documentElement.requestFullscreen;
-  if(!request){say('Trình duyệt này không hỗ trợ toàn màn hình.');return;}
   try{
-    const result=request.call(document.documentElement);
-    if(result&&result.catch)result.catch(()=>say('Trình duyệt đã chặn toàn màn hình. Hãy thử lại bằng nút này.'));
+    if(document.fullscreenElement){
+      await document.exitFullscreen();
+    }else if(viewer.requestFullscreen){
+      await viewer.requestFullscreen();
+    }else{
+      say('Trình duyệt này không hỗ trợ toàn màn hình.');
+    }
   }catch(e){
-    say('Không bật được toàn màn hình. Hãy thử lại bằng nút này.');
+    say('Không thể bật toàn màn hình. Hãy cho phép chế độ toàn màn hình trên trình duyệt rồi thử lại.');
   }
 };
 addEventListener('keydown',e=>{
