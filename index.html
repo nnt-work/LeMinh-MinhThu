@@ -309,7 +309,7 @@ dialog::backdrop{background:rgba(6,6,8,.72);backdrop-filter:blur(6px)}
 #viewer[open]{display:flex;flex-direction:column}
 .bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px}
 #name{flex:1;min-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-#stage{flex:1;min-height:0;display:flex;overflow:auto}#stage>*{margin:auto}#stage .fit,#stage video{max-width:100%;max-height:100%}
+#stage{flex:1;min-height:0;display:flex;overflow:auto}#stage>*{margin:auto}#stage .fit,#stage video{max-width:100%;max-height:100%}#stage iframe{width:min(100%,1100px);height: min(75vh,720px);min-height:360px;border:0;border-radius:10px;background:#000}
 #info{padding:0 16px;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
 
 /* Video Modal */
@@ -636,15 +636,15 @@ function open(i){
   if(!view.length)return;cur=(i+view.length)%view.length;const f=view[cur],video=VID.test(f.path);
   const mediaUrl=video?src(f):thumb(f);
   $('#viewer').style.setProperty('--amb',video?'none':`url("${mediaUrl}")`);$('#name').textContent=base(f);$('#dl').href=src(f);$('#dl').download=base(f);$('#tools').replaceChildren();
-  const m=video?el('video',{src:mediaUrl,controls:true,autoplay:true,playsInline:true}):el('img',{src:mediaUrl,alt:base(f),className:'fit'});
+  const m=video
+    ?el('iframe',{src:`https://drive.google.com/file/d/${f.id}/preview`,title:base(f),allow:'autoplay; encrypted-media; picture-in-picture',allowFullscreen:true,loading:'eager'})
+    :el('img',{src:mediaUrl,alt:base(f),className:'fit'});
   if(!video){
     m.onerror=()=>{
       if(m.dataset.fallbackTried)return;
       m.dataset.fallbackTried='1';
       m.src=`https://lh3.googleusercontent.com/d/${f.id}=w2000`;
     };
-  }else{
-    m.onerror=()=>$('#stage').replaceChildren(el('p',{textContent:'Không tải được video. Hãy thử tải file gốc.'}));
   }
   $('#stage').replaceChildren(m);
   if(video){const s=el('select',{ariaLabel:'Tốc độ'});[.5,.75,1,1.25,1.5,2].forEach(x=>s.append(new Option(x+'x',x,x===1,x===1)));s.onchange=()=>m.playbackRate=+s.value;$('#tools').append(s)}
