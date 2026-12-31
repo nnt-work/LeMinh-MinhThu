@@ -598,10 +598,11 @@ const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.ta
 function matchCat(f){
   if(cat==='all')return true;
   if(cat==='video')return VID.test(f.path);
-  if(cat==='cuoi')return f.path.startsWith('12-4');
-  if(cat==='setup')return f.path.startsWith('SETUP/');
-  if(cat==='pq')return f.path.startsWith('PQ/');
-  if(cat==='vuquy')return f.path.startsWith('VU_QUY/');
+  const folders=f.path.split('/').slice(0,-1);
+  if(cat==='cuoi')return folders.some(x=>x.startsWith('12-4'));
+  if(cat==='setup')return folders.includes('SETUP');
+  if(cat==='pq')return folders.includes('PQ');
+  if(cat==='vuquy')return folders.includes('VU_QUY');
   return true;
 }
 const plain=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/gi,'d').toLowerCase();
@@ -627,8 +628,9 @@ function render(){
 function bar(){$('#selbar').hidden=!sel.size;$('#count').textContent=`Đã chọn ${sel.size} file`}
 function open(i){
   if(!view.length)return;cur=(i+view.length)%view.length;const f=view[cur],video=VID.test(f.path);
-  $('#viewer').style.setProperty('--amb',video?'none':`url("${src(f)}")`);$('#name').textContent=base(f);$('#dl').href=src(f);$('#dl').download=base(f);$('#tools').replaceChildren();
-  const m=video?el('video',{src:src(f),controls:true,autoplay:true,playsInline:true}):el('img',{src:src(f),alt:base(f),className:'fit'});
+  const mediaUrl=video?src(f):thumb(f);
+  $('#viewer').style.setProperty('--amb',video?'none':`url("${mediaUrl}")`);$('#name').textContent=base(f);$('#dl').href=src(f);$('#dl').download=base(f);$('#tools').replaceChildren();
+  const m=video?el('video',{src:mediaUrl,controls:true,autoplay:true,playsInline:true}):el('img',{src:mediaUrl,alt:base(f),className:'fit'});
   m.onerror=()=>$('#stage').replaceChildren(el('p',{textContent:'Chưa xem được: trình duyệt không hỗ trợ định dạng này.'}));
   $('#stage').replaceChildren(m);
   if(video){const s=el('select',{ariaLabel:'Tốc độ'});[.5,.75,1,1.25,1.5,2].forEach(x=>s.append(new Option(x+'x',x,x===1,x===1)));s.onchange=()=>m.playbackRate=+s.value;$('#tools').append(s)}
@@ -639,7 +641,7 @@ function open(i){
     m.onwheel=e=>{e.preventDefault();zoom(now()*(e.deltaY<0?1.15:1/1.15))};
     m.onpointerdown=e=>{if(!z||e.pointerType!=='mouse')return;const st=$('#stage'),sx=e.clientX+st.scrollLeft,sy=e.clientY+st.scrollTop;m.setPointerCapture(e.pointerId);
       m.onpointermove=v=>{st.scrollLeft=sx-v.clientX;st.scrollTop=sy-v.clientY};m.onpointerup=m.onpointercancel=()=>m.onpointermove=null}}
-  for(const k of [1,-1]){const n=view[(cur+k+view.length)%view.length];if(IMG.test(n.path))new Image().src=src(n)}
+  for(const k of [1,-1]){const n=view[(cur+k+view.length)%view.length];if(IMG.test(n.path))new Image().src=thumb(n)}
   if(!$('#viewer').open)$('#viewer').showModal();
 }
 
