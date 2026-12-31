@@ -1526,6 +1526,128 @@ dialog[open]:not(#viewer){animation:toastIn .45s var(--ux-spring)}
   }
 }
 
+
+/* DESKTOP POLISH: balanced title spacing and precisely centered icons */
+@media only screen and (min-width:1400px){
+  .topbar .topbar-inner{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 250px minmax(0,1fr)!important;
+    align-items:center!important;
+    column-gap:0!important;
+    width:100%!important;max-width:none!important;
+    padding:10px 24px!important;box-sizing:border-box!important;
+  }
+  .topbar .topbar-inner>.row:first-child{
+    grid-column:1!important;
+    display:flex!important;flex-flow:row nowrap!important;
+    align-items:center!important;justify-content:flex-end!important;
+    gap:7px!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;padding:0 18px 0 0!important;
+    box-sizing:border-box!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.brand{
+    position:absolute!important;left:50%!important;top:50%!important;
+    transform:translate(-50%,-50%)!important;
+    width:250px!important;max-width:250px!important;
+    margin:0!important;padding:0!important;
+    text-align:center!important;white-space:nowrap!important;
+    font-size:clamp(1.02rem,1.12vw,1.25rem)!important;
+    line-height:1.2!important;z-index:5!important;
+    pointer-events:none!important;
+  }
+  .topbar .topbar-inner>.row:last-child{
+    grid-column:3!important;
+    display:flex!important;flex-flow:row nowrap!important;
+    align-items:center!important;justify-content:flex-start!important;
+    gap:8px!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;margin:0!important;padding:0 0 0 18px!important;
+    box-sizing:border-box!important;
+  }
+  .topbar .topbar-inner>.row:last-child>#cats{
+    flex:0 1 auto!important;min-width:0!important;max-width:100%!important;
+  }
+  .topbar .topbar-inner>.row:last-child>#cats button{
+    padding-inline:clamp(7px,.55vw,11px)!important;
+  }
+  .topbar .topbar-inner>.row:last-child>#q{
+    flex:0 0 128px!important;width:128px!important;min-width:128px!important;
+    max-width:128px!important;height:34px!important;min-height:34px!important;
+    padding:5px 9px!important;font-size:.68rem!important;
+  }
+}
+
+/* Theme button: centered, simple sun/moon glyphs with no decorative clutter */
+@media only screen and (min-width:701px){
+  .topbar .topbar-inner>.row:first-child>.u447{
+    flex:0 0 38px!important;width:38px!important;height:38px!important;
+    min-width:38px!important;margin:0!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.u447>.u447-sc{
+    position:relative!important;inset:auto!important;
+    width:38px!important;height:38px!important;transform:none!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.u447 #theme{
+    position:relative!important;display:block!important;isolation:isolate!important;
+    box-sizing:border-box!important;
+    width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;
+    margin:0!important;padding:0!important;border-radius:50%!important;overflow:hidden!important;
+    background:var(--ux-surface-2)!important;border:1px solid var(--ux-line-2)!important;
+    box-shadow:0 1px 4px rgba(0,0,0,.12)!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.u447 #theme>*{display:none!important}
+  .topbar .topbar-inner>.row:first-child>.u447 #theme::after{
+    content:""!important;position:absolute!important;left:50%!important;top:50%!important;
+    width:12px!important;height:12px!important;transform:translate(-50%,-50%)!important;
+    border-radius:50%!important;background:#c58a43!important;
+    box-shadow:0 -8px 0 -5px #c58a43,0 8px 0 -5px #c58a43,
+      8px 0 0 -5px #c58a43,-8px 0 0 -5px #c58a43,
+      6px 6px 0 -5px #c58a43,-6px 6px 0 -5px #c58a43,
+      6px -6px 0 -5px #c58a43,-6px -6px 0 -5px #c58a43!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.u447 #theme[aria-checked="true"]{
+    background:#252a3a!important;border-color:#505a78!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.u447 #theme[aria-checked="true"]::after{
+    width:17px!important;height:17px!important;
+    left:50%!important;top:50%!important;transform:translate(-58%,-52%)!important;
+    background:#e7ebff!important;
+    box-shadow:5px -3px 0 1px #252a3a!important;
+  }
+
+  /* Download icon: centered arrow and tray, drawn as two balanced strokes */
+  .topbar .topbar-inner>.row:last-child>#dlBtn{
+    position:relative!important;flex:0 0 38px!important;
+    width:38px!important;height:38px!important;
+    min-width:38px!important;min-height:38px!important;
+    box-sizing:border-box!important;padding:0!important;margin:0!important;
+    border-radius:11px!important;display:inline-flex!important;
+    align-items:center!important;justify-content:center!important;
+    font-size:0!important;line-height:1!important;
+    color:var(--ux-ink)!important;background:var(--ux-surface-2)!important;
+    border:1px solid var(--ux-line-2)!important;
+    box-shadow:0 1px 4px rgba(0,0,0,.1)!important;
+  }
+  .topbar .topbar-inner>.row:last-child>#dlBtn::before{
+    content:""!important;position:absolute!important;
+    left:50%!important;top:8px!important;transform:translateX(-50%)!important;
+    width:2px!important;height:14px!important;border-radius:2px!important;
+    background:currentColor!important;
+  }
+  .topbar .topbar-inner>.row:last-child>#dlBtn::after{
+    content:""!important;position:absolute!important;
+    left:50%!important;top:13px!important;transform:translateX(-50%) rotate(45deg)!important;
+    width:8px!important;height:8px!important;
+    border-right:2px solid currentColor!important;
+    border-bottom:2px solid currentColor!important;
+    box-shadow:4px 4px 0 -3px currentColor!important;
+  }
+  .topbar .topbar-inner>.row:last-child>#dlBtn:hover{
+    transform:translateY(-1px)!important;
+    box-shadow:0 3px 8px rgba(0,0,0,.15)!important;
+  }
+}
+
 </style>
 </head>
 <body>
