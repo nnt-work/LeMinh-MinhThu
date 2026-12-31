@@ -264,6 +264,9 @@ nav button,nav .btn{padding:5px 11px;font-size:.8rem}
 .card>button:focus-visible{box-shadow:inset 0 0 0 3px var(--ux-accent)}
 .card img,.card video{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .35s var(--ux-ease)}
 .card:hover img{transform:scale(1.03)}
+.card .card-video-preview{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000;pointer-events:none}
+.card.video-card:hover .play{z-index:4}
+.card .media-thumb-error{object-fit:contain;background:#211b1b}
 .card input{position:absolute;top:10px;left:10px;width:20px;height:20px;accent-color:var(--ux-accent);opacity:0;padding:0}
 .card small{
   position:absolute;inset:auto 0 0;padding:20px 10px 7px;color:#fff;
@@ -621,16 +624,29 @@ function render(){
   lazy.disconnect();
   $('#stats').textContent=`${files.filter(f=>IMG.test(f.path)).length} ảnh, ${files.filter(f=>VID.test(f.path)).length} video`;
   $('#grid').replaceChildren(...view.map((f,i)=>{
-    const c=el('div',{className:'card'}),b=el('button',{title:base(f),onclick:()=>open(i)});
-    const m=VID.test(f.path)?el('video',{muted:true,preload:'metadata',playsInline:true}):el('img',{alt:base(f),loading:'lazy',decoding:'async'});
-    const fit=()=>{const w=m.naturalWidth||m.videoWidth,h=m.naturalHeight||m.videoHeight;if(w&&h)c.style.setProperty('--r',Math.min(2.4,Math.max(.56,w/h)))};
-    m.onload=m.onloadeddata=m.onerror=()=>{fit();c.classList.add('ok')};m.onloadedmetadata=()=>{fit();c.classList.add('ok')};c.style.setProperty('--i',Math.min(i,16));m.dataset.src=(VID.test(f.path)?src(f)+'#t=0.1':thumb(f));lazy.observe(m);b.append(m);
+    const isVideo=VID.test(f.path);
+    const c=el('div',{className:'card'+(isVideo?' video-card':'')});
+    const b=el('button',{title:base(f),onclick:()=>open(i)});
+    const m=el('img',{alt:base(f),loading:'lazy',decoding:'async'});
+    const fit=()=>{const w=m.naturalWidth,h=m.naturalHeight;if(w&&h)c.style.setProperty('--r',Math.min(2.4,Math.max(.56,w/h)))};
+    m.onload=()=>{fit();c.classList.add('ok')};
+    m.onerror=()=>{m.classList.add('media-thumb-error');m.alt=isVideo?'Không tải được ảnh xem trước video':base(f)};
+    m.dataset.src=thumb(f);lazy.observe(m);b.append(m);
     const box=el('input',{type:'checkbox',checked:sel.has(f.path),ariaLabel:'Chọn '+base(f)});
     box.onchange=()=>{box.checked?sel.add(f.path):sel.delete(f.path);bar()};
-    if(VID.test(f.path)){const t=el('span',{className:'play',textContent:'▶ Video'});c.append(t);
-      m.addEventListener('loadedmetadata',()=>{const d=Math.round(m.duration);if(d>0&&isFinite(d))t.textContent=`▶ ${d/60|0}:${String(d%60).padStart(2,'0')}`});
-      c.onpointerenter=e=>{if(e.pointerType==='mouse'&&!calm.matches){m.loop=true;m.play().catch(()=>{})}};c.onpointerleave=()=>m.pause()}
-    c.append(b,el('small',{textContent:`${VID.test(f.path)?'▶ ':''}${base(f)} (${size(f.size)})`}),box);return c}));
+    if(isVideo){
+      const t=el('span',{className:'play',textContent:'▶ Video'});c.append(t);
+      let preview=null;
+      c.onpointerenter=e=>{
+        if(e.pointerType!=='mouse'||calm.matches||preview)return;
+        preview=el('iframe',{className:'card-video-preview',src:'https://drive.google.com/file/d/'+encodeURIComponent(f.id)+'/preview?autoplay=1',title:'Xem trước '+base(f),allow:'autoplay; encrypted-media; picture-in-picture',loading:'eager',tabIndex:-1});
+        c.append(preview);
+      };
+      c.onpointerleave=()=>{if(preview){preview.remove();preview=null}};
+    }
+    c.append(b,el('small',{textContent:(isVideo?'▶ ':'')+base(f)+' ('+size(f.size)+')'}),box);
+    return c;
+  }));
   bar();
 }
 function bar(){$('#selbar').hidden=!sel.size;$('#count').textContent=`Đã chọn ${sel.size} file`}
