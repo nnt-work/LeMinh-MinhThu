@@ -757,6 +757,54 @@ dialog[open]:not(#viewer){animation:toastIn .45s var(--ux-spring)}
   }
 }
 
+
+/* MOBILE: compact toolbar controls into exactly two rows */
+@media only screen and (max-width:700px){
+  .topbar .topbar-inner>.row:first-child{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-template-areas:
+      "brand brand brand brand"
+      "video music1 music2 invite"
+      "share full display theme"!important;
+    grid-template-rows:auto 46px 46px!important;
+    gap:7px 6px!important;
+  }
+  #btnVideo{grid-area:video!important}
+  #btnMusic1{grid-area:music1!important}
+  #btnMusic2{grid-area:music2!important}
+  .topbar .topbar-inner>.row:first-child>a.btn{grid-area:invite!important}
+  #shareWeb{grid-area:share!important}
+  #dashFull{grid-area:full!important}
+  .topbar .topbar-inner>.row:first-child>.menu{grid-area:display!important}
+  .topbar .topbar-inner>.row:first-child>.row,
+  .topbar .topbar-inner>.row:first-child>button,
+  .topbar .topbar-inner>.row:first-child>a.btn{
+    min-width:0!important;width:100%!important;height:46px!important;
+    min-height:46px!important;box-sizing:border-box!important;
+    padding:4px 2px!important;font-size:clamp(9px,2.65vw,12px)!important;
+    line-height:1.15!important;white-space:normal!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    text-align:center!important;overflow-wrap:anywhere!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.menu>summary{
+    min-width:0!important;width:100%!important;height:46px!important;
+    min-height:46px!important;padding:4px 2px!important;
+    font-size:clamp(9px,2.65vw,12px)!important;line-height:1.15!important;
+    white-space:normal!important;text-align:center!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.u447{
+    grid-area:theme!important;width:46px!important;height:46px!important;
+    min-width:46px!important;max-width:46px!important;margin:0!important;
+    justify-self:center!important;align-self:center!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.u447>.u447-sc,
+  .topbar .topbar-inner>.row:first-child>.u447 #theme,
+  .topbar .topbar-inner>.row:first-child>.u447 .u447-b{
+    width:42px!important;height:42px!important;min-width:42px!important;
+    max-width:42px!important;
+  }
+}
+
 </style>
 </head>
 <body>
