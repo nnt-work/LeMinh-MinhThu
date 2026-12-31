@@ -856,6 +856,76 @@ dialog[open]:not(#viewer){animation:toastIn .45s var(--ux-spring)}
   #dlBtn{flex:0 0 auto!important;height:34px!important;padding:5px 11px!important;font-size:.75rem!important}
 }
 
+
+/* FINAL RESPONSIVE TOOLBAR REFINEMENT */
+@media only screen and (max-width:700px){
+  .topbar .topbar-inner>.row:first-child{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-template-areas:
+      "brand brand brand brand"
+      "video music1 music2 invite"
+      "share full display theme"!important;
+    grid-template-rows:auto 42px 42px!important;
+    grid-auto-flow:row!important;
+    gap:6px!important;
+    align-items:stretch!important;
+    justify-items:stretch!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.brand{grid-area:brand!important}
+  #btnVideo{grid-area:video!important}
+  #btnMusic1{grid-area:music1!important}
+  #btnMusic2{grid-area:music2!important}
+  .topbar .topbar-inner>.row:first-child>a.btn{grid-area:invite!important}
+  #shareWeb{grid-area:share!important}
+  #dashFull{grid-area:full!important}
+  .topbar .topbar-inner>.row:first-child>.menu{grid-area:display!important}
+  .topbar .topbar-inner>.row:first-child>.u447{grid-area:theme!important}
+  .topbar .topbar-inner>.row:first-child>button,
+  .topbar .topbar-inner>.row:first-child>a.btn,
+  .topbar .topbar-inner>.row:first-child>.menu>summary{
+    width:100%!important;min-width:0!important;height:42px!important;min-height:42px!important;
+    box-sizing:border-box!important;padding:3px 2px!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    white-space:nowrap!important;font-size:clamp(9px,2.7vw,12px)!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.u447{
+    width:44px!important;height:44px!important;min-width:44px!important;
+    max-width:44px!important;justify-self:center!important;align-self:center!important;
+    margin:0!important;
+  }
+}
+@media only screen and (min-width:701px){
+  #btnMusic1,#btnMusic2{
+    width:38px!important;height:38px!important;min-width:38px!important;
+    padding:0!important;border-radius:50%!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    font-size:0!important;line-height:1!important;position:relative!important;
+  }
+  #btnMusic1::before,#btnMusic2::before{
+    content:"💿";font-size:21px;line-height:1;
+    display:block;transform-origin:50% 50%;
+  }
+  #btnMusic1::after,#btnMusic2::after{
+    content:"1";position:absolute;right:3px;bottom:2px;
+    width:13px;height:13px;border-radius:50%;
+    display:grid;place-items:center;font:700 9px/1 system-ui,sans-serif;
+    color:#fff;background:var(--ux-accent,#9f2638);
+  }
+  #btnMusic2::after{content:"2"}
+  #btnMusic1.is-playing::before,#btnMusic2.is-playing::before{
+    animation:vinyl-spin 2.2s linear infinite;
+  }
+  @keyframes vinyl-spin{to{transform:rotate(360deg)}}
+  #dashFull{
+    width:38px!important;height:38px!important;min-width:38px!important;
+    padding:0!important;border-radius:50%!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    font-size:0!important;line-height:1!important;
+  }
+  #dashFull::before{content:"⛶";font-size:24px;line-height:1}
+}
+
 </style>
 </head>
 <body>
