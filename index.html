@@ -805,6 +805,57 @@ dialog[open]:not(#viewer){animation:toastIn .45s var(--ux-spring)}
   }
 }
 
+
+/* LAPTOP/DESKTOP: merge both toolbar rows into one horizontal line */
+@media only screen and (min-width:701px){
+  .topbar .topbar-inner{
+    display:flex!important;flex-flow:row nowrap!important;
+    align-items:center!important;justify-content:flex-start!important;
+    gap:8px!important;max-width:none!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    scrollbar-width:none!important;
+  }
+  .topbar .topbar-inner::-webkit-scrollbar{display:none!important}
+  .topbar .topbar-inner>.row:first-child{
+    display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;
+    align-items:center!important;justify-content:flex-start!important;
+    gap:5px!important;width:auto!important;min-width:0!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.brand{
+    flex:0 0 auto!important;margin-right:5px!important;font-size:.88rem!important;
+  }
+  .topbar .topbar-inner>.row:first-child>button,
+  .topbar .topbar-inner>.row:first-child>a.btn,
+  .topbar .topbar-inner>.row:first-child>.menu>summary{
+    flex:0 0 auto!important;padding:5px 8px!important;
+    font-size:.72rem!important;white-space:nowrap!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.u447{
+    flex:0 0 auto!important;width:48px!important;min-width:48px!important;
+  }
+  .topbar .topbar-inner>.row:first-child>.u447>.u447-sc{
+    transform:scale(.62)!important;transform-origin:center!important;
+  }
+  .topbar .topbar-inner>.row:last-child{
+    display:flex!important;flex:1 1 auto!important;flex-flow:row nowrap!important;
+    align-items:center!important;justify-content:flex-end!important;
+    gap:5px!important;width:auto!important;min-width:0!important;margin:0!important;
+  }
+  #cats{
+    display:flex!important;flex:0 1 auto!important;min-width:0!important;
+    max-width:none!important;overflow-x:auto!important;overflow-y:hidden!important;
+    flex-wrap:nowrap!important;scrollbar-width:none!important;
+  }
+  #cats::-webkit-scrollbar{display:none!important}
+  #cats button{flex:0 0 auto!important;padding:5px 8px!important;font-size:.72rem!important}
+  #q{
+    flex:1 1 145px!important;width:auto!important;min-width:105px!important;
+    max-width:210px!important;height:34px!important;padding:5px 10px!important;
+    box-sizing:border-box!important;
+  }
+  #dlBtn{flex:0 0 auto!important;height:34px!important;padding:5px 11px!important;font-size:.75rem!important}
+}
+
 </style>
 </head>
 <body>
