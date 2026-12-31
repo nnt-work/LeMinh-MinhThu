@@ -562,47 +562,46 @@ dialog[open]:not(#viewer){animation:toastIn .45s var(--ux-spring)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
-const OWNER='' || location.hostname.split('.')[0];
-const REPO='' || location.pathname.split('/').filter((s,i,a)=>s&&!s.includes('.html'))[0] || location.hostname;
-const DIR='media', API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+const DRIVE_API='https://script.google.com/macros/s/AKfycbyVmUjASqfBmJCcYBrH6fx2GEYg4NCVTJqBXtVBFBuaum2q9pvltW0rcdIPRrWTfnwLTA/exec';
 const IMG=/\.(jpe?g|png|webp|gif|bmp|tiff?|heic|heif|avif)$/i, VID=/\.(mp4|m4v|mov|webm|mkv|avi|mpe?g|3gp)$/i;
 const $=s=>document.querySelector(s), el=(t,p={})=>Object.assign(document.createElement(t),p);
 let files=[],view=[],cat='all',cur=0,branch='';const sel=new Set();
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
-const src=f=>enc(f.path);
-const base=f=>f.path.split('/').pop();
+const src=f=>`https://drive.google.com/uc?export=view&id=${f.id}`;
+const thumb=f=>`https://drive.google.com/thumbnail?id=${f.id}&sz=w1600`;
+const base=f=>f.name||f.path.split('/').pop();
 const size=b=>b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB';
 let fade;const say=t=>{$('#msg').textContent=t;clearTimeout(fade);if(/^Đã /.test(t)&&!t.includes('\n'))fade=setTimeout(()=>$('#msg').textContent='',5000)};
 
-async function gh(url){
-  const r=await fetch(API+url,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
-  if(!r.ok)throw Error('GitHub báo lỗi '+r.status);
-  return r.json();
-}
-async function load(){
-  say('Đang tải thư viện…');
-  try{
-    branch=(await gh('')).default_branch;
-    const t=await gh(`/git/trees/${branch}?recursive=1`);
-    files=t.tree.filter(x=>x.type==='blob'&&x.path.startsWith(DIR+'/')&&(IMG.test(x.path)||VID.test(x.path)));
-    store('files',JSON.stringify(files));
-    say(files.length?'':'Chưa có file trong thư mục media.');
-    render();
-    const i=view.findIndex(f=>'#'+enc(f.path)===location.hash);if(i>=0)open(i);
-  }catch(e){
-    try{files=JSON.parse(store('files'))||[]}catch{}
-    if(files.length){render();return say('GitHub đang bận, mình hiển thị danh sách đã lưu lần trước.')}
-    say('Không đọc được thư viện. '+e.message+`\nĐang tìm repo ${OWNER}/${REPO}.`)}
+function load(){
+  say('Đang tải thư viện từ Google Drive…');
+  const old=document.getElementById('drive-api-script');
+  if(old)old.remove();
+  const callback='__ngayChungDoiDriveLoaded';
+  window[callback]=data=>{
+    try{
+      if(!Array.isArray(data))throw Error('Dữ liệu Google Drive không hợp lệ.');
+      files=data.filter(f=>f&&f.id&&f.path&&(IMG.test(f.path)||VID.test(f.path)));
+      store('files',JSON.stringify(files));
+      say(files.length?'':'Chưa có ảnh hoặc video trong Google Drive.');
+      render();
+      const i=view.findIndex(f=>'#'+enc(f.path)===location.hash);if(i>=0)open(i);
+    }catch(e){say('Không đọc được thư viện Google Drive: '+e.message)}
+    finally{delete window[callback];document.getElementById('drive-api-script')?.remove()}
+  };
+  const script=el('script',{id:'drive-api-script',src:DRIVE_API+'?callback='+callback});
+  script.onerror=()=>{delete window[callback];say('Không kết nối được Google Drive. Hãy tải lại trang sau ít phút.')};
+  document.head.append(script);
 }
 const lazy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.src=e.target.dataset.src;lazy.unobserve(e.target)}}),{rootMargin:'600px'});
 function matchCat(f){
   if(cat==='all')return true;
   if(cat==='video')return VID.test(f.path);
-  if(cat==='cuoi')return f.path.startsWith(DIR+'/12-4');
-  if(cat==='setup')return f.path.startsWith(DIR+'/SETUP/');
-  if(cat==='pq')return f.path.startsWith(DIR+'/PQ/');
-  if(cat==='vuquy')return f.path.startsWith(DIR+'/VU_QUY/');
+  if(cat==='cuoi')return f.path.startsWith('12-4');
+  if(cat==='setup')return f.path.startsWith('SETUP/');
+  if(cat==='pq')return f.path.startsWith('PQ/');
+  if(cat==='vuquy')return f.path.startsWith('VU_QUY/');
   return true;
 }
 const plain=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/gi,'d').toLowerCase();
@@ -616,7 +615,7 @@ function render(){
     const c=el('div',{className:'card'}),b=el('button',{title:base(f),onclick:()=>open(i)});
     const m=VID.test(f.path)?el('video',{muted:true,preload:'metadata',playsInline:true}):el('img',{alt:base(f),loading:'lazy',decoding:'async'});
     const fit=()=>{const w=m.naturalWidth||m.videoWidth,h=m.naturalHeight||m.videoHeight;if(w&&h)c.style.setProperty('--r',Math.min(2.4,Math.max(.56,w/h)))};
-    m.onload=m.onloadeddata=m.onerror=()=>{fit();c.classList.add('ok')};m.onloadedmetadata=()=>{fit();c.classList.add('ok')};c.style.setProperty('--i',Math.min(i,16));m.dataset.src=src(f)+(VID.test(f.path)?'#t=0.1':'');lazy.observe(m);b.append(m);
+    m.onload=m.onloadeddata=m.onerror=()=>{fit();c.classList.add('ok')};m.onloadedmetadata=()=>{fit();c.classList.add('ok')};c.style.setProperty('--i',Math.min(i,16));m.dataset.src=(VID.test(f.path)?src(f)+'#t=0.1':thumb(f));lazy.observe(m);b.append(m);
     const box=el('input',{type:'checkbox',checked:sel.has(f.path),ariaLabel:'Chọn '+base(f)});
     box.onchange=()=>{box.checked?sel.add(f.path):sel.delete(f.path);bar()};
     if(VID.test(f.path)){const t=el('span',{className:'play',textContent:'▶ Video'});c.append(t);
@@ -652,7 +651,7 @@ $('#zip').onclick=async()=>{
   $('#zip').disabled=true;
   try{
     const zip=new JSZip();
-    for(const [i,f] of list.entries()){say(`Đang gói ${i+1}/${list.length}`);const r=await fetch(src(f));if(!r.ok)throw Error(base(f));zip.file(f.path.slice(DIR.length+1),await r.blob())}
+    for(const [i,f] of list.entries()){say(`Đang gói ${i+1}/${list.length}`);const r=await fetch(src(f));if(!r.ok)throw Error(base(f));zip.file(f.path,await r.blob())}
     const url=URL.createObjectURL(await zip.generateAsync({type:'blob',compression:'STORE'}));
     save(url,'ngay-chung-doi.zip');setTimeout(()=>URL.revokeObjectURL(url),60000);say('Đã tạo file ZIP.');
   }catch(e){say('Không tạo được ZIP: '+e.message)}
