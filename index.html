@@ -1402,6 +1402,65 @@ body:not(#_) #grid{gap:10px;padding-inline:10px}
   .topbar .topbar-inner>#btnMusic2::after{animation:none!important}
 }
 
+
+/* Header alignment repair for medium laptop/tablet widths */
+@media screen and (min-width:641px) and (max-width:1199px){
+  .topbar{width:100%!important;overflow:visible!important}
+  .topbar .topbar-inner{
+    width:100%!important;max-width:100%!important;
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto!important;
+    justify-items:stretch!important;
+    align-items:center!important;
+    gap:10px!important;
+    padding:12px clamp(14px,2vw,24px)!important;
+    margin:0 auto!important;
+  }
+  .topbar .topbar-inner>.brand-center{
+    display:block!important;grid-column:1!important;grid-row:1!important;
+    position:static!important;inset:auto!important;transform:none!important;
+    justify-self:center!important;align-self:center!important;
+    width:auto!important;max-width:100%!important;margin:0!important;padding:2px 0!important;
+    text-align:center!important;white-space:nowrap!important;
+    font-size:clamp(20px,2.4vw,26px)!important;line-height:1.2!important;
+    pointer-events:none!important;
+  }
+  .topbar .topbar-inner>.row:first-child{
+    grid-column:1!important;grid-row:2!important;
+    width:100%!important;min-width:0!important;
+    display:flex!important;flex-flow:row wrap!important;
+    justify-content:center!important;align-items:center!important;
+    gap:8px!important;padding:0!important;margin:0!important;
+    overflow:visible!important;
+  }
+  .topbar .topbar-inner>.row:last-child{
+    grid-column:1!important;grid-row:3!important;
+    width:100%!important;min-width:0!important;
+    display:flex!important;flex-flow:row nowrap!important;
+    justify-content:center!important;align-items:center!important;
+    gap:10px!important;padding:0!important;margin:0!important;
+    overflow:visible!important;
+  }
+  .topbar .topbar-inner>.row:last-child>#cats{
+    flex:0 1 auto!important;min-width:0!important;max-width:100%!important;
+    overflow-x:auto!important;scrollbar-width:none!important;
+  }
+  .topbar .topbar-inner>.row:last-child>#cats button{
+    flex:0 0 auto!important;padding:8px 10px!important;white-space:nowrap!important;
+  }
+  .topbar .topbar-inner>.row:last-child>#q{
+    flex:0 1 190px!important;width:190px!important;min-width:145px!important;
+    max-width:190px!important;margin:0!important;height:40px!important;
+    box-sizing:border-box!important;
+  }
+  .topbar .topbar-inner>.row:last-child>#dlBtn{
+    flex:0 0 42px!important;width:42px!important;min-width:42px!important;
+    height:42px!important;padding:0!important;margin:0!important;
+  }
+}
+
 </style>
 </head>
 <body>
