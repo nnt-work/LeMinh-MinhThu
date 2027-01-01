@@ -1069,6 +1069,78 @@ dialog[open]:not(#viewer){animation:toastIn .45s var(--ux-spring)}
   }
   .topbar .topbar-inner>.row:last-child>#dlBtn{grid-column:2!important}
 }
+
+/* Giao diện gọn, icon nét mảnh. */
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnVideo::before,body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic1::before,body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic2::before,body:not(#_) .topbar .topbar-inner>.row:first-child>a.btn::before,body:not(#_) .topbar .topbar-inner>.row:first-child>#shareWeb::before,body:not(#_) .topbar .topbar-inner>.row:first-child>#dashFull::before,body:not(#_) .topbar .topbar-inner>.row:first-child>.menu>summary::before,#dlBtn::before,#zip::before,#dl::before,#dlOptAll::before,#share::before,#full::before,#close::before,#closeVideo::before,#clear::before,#prev::before,#next::after{content:""!important;position:static!important;display:inline-block!important;flex:none;width:18px;height:18px;background:currentColor!important;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnVideo{font-size:0!important;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%273%27/%3E%3Cpath%20d%3D%27m10%209%205%203-5%203z%27/%3E%3C/svg%3E")}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnVideo::after{content:"Phim";font-size:12.5px}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic1{font-size:0!important;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l11-2v13%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2718%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2716%27%20r%3D%273%27/%3E%3C/svg%3E")}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic1::after{content:"Nhạc 1";font-size:12.5px}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic2{font-size:0!important;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l11-2v13%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2718%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%2716%27%20r%3D%273%27/%3E%3C/svg%3E")}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic2::after{content:"Nhạc 2";font-size:12.5px}
+body:not(#_) .topbar .topbar-inner>.row:first-child>a.btn{font-size:0!important;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%273%27/%3E%3Cpath%20d%3D%27m4%208%208%206%208-6%27/%3E%3C/svg%3E")}
+body:not(#_) .topbar .topbar-inner>.row:first-child>a.btn::after{content:"Thiệp cưới";font-size:12.5px}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#shareWeb{font-size:0!important;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%275%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2712%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2719%27%20r%3D%273%27/%3E%3Cpath%20d%3D%27m8.6%2010.5%206.8-4M8.6%2013.5l6.8%204%27/%3E%3C/svg%3E")}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#shareWeb::after{content:"Chia sẻ";font-size:12.5px}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#dashFull{font-size:0!important;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%203H3v5M16%203h5v5M8%2021H3v-5M16%2021h5v-5%27/%3E%3C/svg%3E")}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#dashFull::after{content:"Toàn màn hình";font-size:12.5px}
+body:not(#_) .topbar .topbar-inner>.row:first-child>.menu>summary{font-size:0!important;--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%207h10M18%207h2M4%2017h2M10%2017h10%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%277%27%20r%3D%272%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2717%27%20r%3D%272%27/%3E%3C/svg%3E")}
+body:not(#_) .topbar .topbar-inner>.row:first-child>.menu>summary::after{content:"Hiển thị";font-size:12.5px}
+#dlBtn,#zip,#dl,#dlOptAll,#share,#full,#close,#closeVideo,#clear,#prev,#next{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%204v11M7%2010l5%205%205-5M5%2020h14%27/%3E%3C/svg%3E");gap:7px}
+#share{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%275%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%2712%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2719%27%20r%3D%273%27/%3E%3Cpath%20d%3D%27m8.6%2010.5%206.8-4M8.6%2013.5l6.8%204%27/%3E%3C/svg%3E");gap:7px}
+#full{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%203H3v5M16%203h5v5M8%2021H3v-5M16%2021h5v-5%27/%3E%3C/svg%3E");gap:7px}
+#close,#closeVideo,#clear{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m6%206%2012%2012M18%206%206%2018%27/%3E%3C/svg%3E");gap:7px}
+#prev{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m15%205-7%207%207%207%27/%3E%3C/svg%3E");gap:7px}
+#next{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m9%205%207%207-7%207%27/%3E%3C/svg%3E");gap:7px}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnVideo,body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic1,body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic2,body:not(#_) .topbar .topbar-inner>.row:first-child>a.btn,body:not(#_) .topbar .topbar-inner>.row:first-child>#shareWeb,body:not(#_) .topbar .topbar-inner>.row:first-child>#dashFull,body:not(#_) .topbar .topbar-inner>.row:first-child>.menu>summary{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:38px!important;height:38px;padding:0 13px!important;border-radius:12px!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#shareWeb,body:not(#_) .topbar .topbar-inner>.row:first-child>#dashFull{width:38px;padding:0!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#shareWeb::after,body:not(#_) .topbar .topbar-inner>.row:first-child>#dashFull::after{content:none}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic1.is-playing::before,body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic2.is-playing::before{animation:beat .8s ease-in-out infinite alternate}
+@keyframes beat{to{transform:translateY(-2px) scale(1.15)}}
+
+/* Nút sáng/tối tròn */
+body:not(#_) .topbar .topbar-inner>.row:first-child>.u447,body:not(#_) .topbar .topbar-inner>.row:first-child>.u447>.u447-sc{position:relative!important;left:auto!important;top:auto!important;width:38px!important;height:38px!important;min-width:38px!important;transform:none!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>.u447 #theme{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;border-radius:12px!important;padding:0!important;display:grid!important;place-items:center;background:var(--ux-surface-2)!important;color:var(--ux-accent)!important;border:1px solid var(--ux-line-2)!important;box-shadow:none!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>.u447 #theme>*{display:none!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>.u447 #theme::after{content:""!important;position:static!important;width:19px;height:19px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20%2014.5A8%208%200%200%201%209.5%204a8%208%200%201%200%2010.5%2010.5z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20%2014.5A8%208%200%200%201%209.5%204a8%208%200%201%200%2010.5%2010.5z%27/%3E%3C/svg%3E") center/contain no-repeat}
+body:not(#_) .topbar .topbar-inner>.row:first-child>.u447 #theme[aria-checked="true"]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M12%202v2M12%2020v2M2%2012h2M20%2012h2M5%205l1.5%201.5M17.5%2017.5%2019%2019M5%2019l1.5-1.5M17.5%206.5%2019%205%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M12%202v2M12%2020v2M2%2012h2M20%2012h2M5%205l1.5%201.5M17.5%2017.5%2019%2019M5%2019l1.5-1.5M17.5%206.5%2019%205%27/%3E%3C/svg%3E")}
+
+/* Laptop: hàng thư mục bên trái, tìm kiếm và tải xuống bên phải */
+body:not(#_) .topbar-inner{max-width:1400px;margin:0 auto}
+body:not(#_) #q{margin-left:auto;height:40px;padding-left:38px;background:var(--ux-surface-2) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23998888%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2711%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27m20%2020-4-4%27/%3E%3C/svg%3E") 13px center/17px no-repeat}
+body:not(#_) #dlBtn{height:40px;border-radius:12px;padding:0 18px;box-shadow:0 10px 22px -12px var(--ux-accent)}
+body:not(#_) .u419-hero{padding:28px 16px 20px}
+body:not(#_) .u419-hero h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.card{border-radius:16px}
+#dlModal>strong,.vm-head>strong{font-size:0!important}
+#dlModal>strong::after{content:"Tải xuống ảnh & video";font-size:1rem}
+.vm-head>strong::after{content:"Thước phim ngày chung đôi";font-size:.96rem}
+
+/* Điện thoại: tên + nút sáng/tối, rồi một hàng 7 icon */
+@media(max-width:640px){
+body:not(#_) .topbar .topbar-inner>.row:first-child{grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-template-rows:40px 52px!important;gap:6px 4px!important}
+body:not(#_) .topbar .topbar-inner>.brand-center{grid-area:1/1/2/7!important;justify-self:start!important;margin:0!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>.u447{grid-area:1/7!important;justify-self:end!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnVideo,body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic1,body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic2,body:not(#_) .topbar .topbar-inner>.row:first-child>a.btn,body:not(#_) .topbar .topbar-inner>.row:first-child>#shareWeb,body:not(#_) .topbar .topbar-inner>.row:first-child>#dashFull,body:not(#_) .topbar .topbar-inner>.row:first-child>.menu>summary{flex-direction:column!important;width:100%!important;height:52px!important;gap:4px!important;padding:0!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnVideo{grid-area:2/1!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnVideo::after{content:"Phim"!important;font-size:9.5px!important;white-space:nowrap}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic1{grid-area:2/2!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic1::after{content:"Nhạc 1"!important;font-size:9.5px!important;white-space:nowrap}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic2{grid-area:2/3!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#btnMusic2::after{content:"Nhạc 2"!important;font-size:9.5px!important;white-space:nowrap}
+body:not(#_) .topbar .topbar-inner>.row:first-child>a.btn{grid-area:2/4!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>a.btn::after{content:"Thiệp"!important;font-size:9.5px!important;white-space:nowrap}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#shareWeb{grid-area:2/5!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#shareWeb::after{content:"Chia sẻ"!important;font-size:9.5px!important;white-space:nowrap}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#dashFull{grid-area:2/6!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>#dashFull::after{content:"Toàn cảnh"!important;font-size:9.5px!important;white-space:nowrap}
+body:not(#_) .topbar .topbar-inner>.row:first-child>.menu{grid-area:2/7!important}
+body:not(#_) .topbar .topbar-inner>.row:first-child>.menu>summary::after{content:"Hiển thị"!important;font-size:9.5px!important;white-space:nowrap}
+body:not(#_) .u419-hero{padding:20px 14px 16px}
+body:not(#_) .u419-hero h1{font-size:2.3rem}
+body:not(#_) #grid{gap:10px;padding-inline:10px}
+}
+
 </style>
 </head>
 <body>
