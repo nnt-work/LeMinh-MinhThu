@@ -1640,6 +1640,37 @@ body:not(#_) #grid{gap:10px;padding-inline:10px}
   .topbar .topbar-inner>.row:last-child>#dlBtn:hover{transform:translateY(-1px)!important;filter:brightness(1.06)!important}
 }
 
+
+/* === NÚT NHẠC · TẢI XUỐNG · TOÀN MÀN · TÌM KIẾM === */
+body:not(#_):not(#__) #btnMusic1,body:not(#_):not(#__) #btnMusic2,body:not(#_):not(#__) #dashFull,body:not(#_):not(#__) #dlBtn{position:relative!important;overflow:visible!important;isolation:isolate;font-size:0!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;border-radius:14px!important;cursor:pointer;transition:translate .25s,scale .15s,box-shadow .3s,border-color .3s!important}
+body:not(#_):not(#__) #btnMusic1,body:not(#_):not(#__) #btnMusic2,body:not(#_):not(#__) #dashFull{color:var(--ux-ink)!important;border:1px solid color-mix(in srgb,var(--ux-accent) 40%,var(--ux-line-2))!important;background:linear-gradient(160deg,color-mix(in srgb,var(--ux-accent) 16%,var(--ux-surface)),var(--ux-surface))!important;box-shadow:inset 0 1px 0 #ffffff1f,0 3px 10px #0003!important}
+body:not(#_):not(#__) #btnMusic1:hover,body:not(#_):not(#__) #btnMusic2:hover,body:not(#_):not(#__) #dashFull:hover,body:not(#_):not(#__) #dlBtn:hover{translate:0 -2px;border-color:var(--ux-accent)!important}
+body:not(#_):not(#__) #btnMusic1:active,body:not(#_):not(#__) #btnMusic2:active,body:not(#_):not(#__) #dashFull:active,body:not(#_):not(#__) #dlBtn:active{scale:.92}
+body:not(#_):not(#__) #btnMusic1:focus-visible,body:not(#_):not(#__) #btnMusic2:focus-visible,body:not(#_):not(#__) #dashFull:focus-visible,body:not(#_):not(#__) #dlBtn:focus-visible,body:not(#_):not(#__) #q:focus-visible{outline:2px solid var(--ux-accent)!important;outline-offset:3px}
+body:not(#_):not(#__) #btnMusic1::before,body:not(#_):not(#__) #btnMusic2::before,body:not(#_):not(#__) #dashFull::before,body:not(#_):not(#__) #dlBtn::before{content:""!important;position:static!important;display:block!important;width:19px!important;height:19px!important;margin:0!important;border:0!important;border-radius:0!important;transform:none;background:currentColor!important;-webkit-mask:var(--ic) center/contain no-repeat!important;mask:var(--ic) center/contain no-repeat!important}
+body:not(#_):not(#__) #btnMusic1,body:not(#_):not(#__) #btnMusic2{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2018V5l11-2v13M9%2018a3%203%200%201%201-6%200%203%203%200%200%201%206%200M20%2016a3%203%200%201%201-6%200%203%203%200%200%201%206%200%27/%3E%3C/svg%3E");animation:m-glow 1.6s ease-in-out infinite}
+body:not(#_):not(#__) #btnMusic2{animation-delay:.8s}
+body:not(#_):not(#__) #btnMusic1::after,body:not(#_):not(#__) #btnMusic2::after{content:"1"!important;display:grid!important;place-items:center;position:absolute!important;inset:auto -5px -5px auto!important;width:17px!important;height:17px!important;border:0!important;border-radius:50%!important;transform:none!important;font:700 10px/1 system-ui,sans-serif!important;color:#fff!important;background:var(--ux-accent)!important;box-shadow:0 0 0 2px var(--ux-surface)}
+body:not(#_):not(#__) #btnMusic2::after{content:"2"!important}
+@keyframes m-glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ux-accent) 80%,transparent),0 0 4px transparent;filter:brightness(1)}50%{box-shadow:0 0 0 5px transparent,0 0 18px var(--ux-accent);filter:brightness(1.45)}}
+/* khi một bài đang phát: nút kia thôi nháy, nút đang phát sáng đều */
+.topbar:has(.is-playing) #btnMusic1,.topbar:has(.is-playing) #btnMusic2{animation:none!important}
+body:not(#_):not(#__) #btnMusic1.is-playing,body:not(#_):not(#__) #btnMusic2.is-playing{background:var(--ux-accent)!important;color:#fff!important;box-shadow:0 0 16px var(--ux-accent)!important}
+body:not(#_):not(#__) .is-playing:is(#btnMusic1,#btnMusic2)::before{animation:m-sway .9s ease-in-out infinite alternate!important}
+@keyframes m-sway{from{transform:rotate(-12deg)}to{transform:rotate(12deg) translateY(-2px)}}
+body:not(#_):not(#__) #dashFull{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%209V4h5M15%204h5v5M20%2015v5h-5M9%2020H4v-5%27/%3E%3C/svg%3E")}
+html:fullscreen #dashFull{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%204v5H4M20%209h-5V4M15%2020v-5h5M4%2015h5v5%27/%3E%3C/svg%3E")!important}
+body:not(#_):not(#__) #dashFull::before{transition:scale .3s cubic-bezier(.3,1.8,.5,1)}
+body:not(#_):not(#__) #dashFull:hover::before{scale:1.22}
+body:not(#_):not(#__) #dashFull::after{content:none!important}
+body:not(#_):not(#__) #dlBtn{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203v12M7%2010l5%205%205-5M5%2020h14%27/%3E%3C/svg%3E");width:44px!important;min-width:44px!important;height:42px!important;min-height:42px!important;overflow:hidden!important;color:#fff!important;border:1px solid #ffffff40!important;background:linear-gradient(145deg,color-mix(in srgb,var(--ux-accent) 80%,#fff),var(--ux-accent) 55%,color-mix(in srgb,var(--ux-accent) 70%,#000))!important;box-shadow:inset 0 1px 0 #fff5,0 6px 18px color-mix(in srgb,var(--ux-accent) 45%,transparent)!important}
+body:not(#_):not(#__) #dlBtn::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;border:0!important;transform:translateX(-120%)!important;background:linear-gradient(110deg,transparent 35%,#ffffff70 50%,transparent 65%)!important;transition:transform .6s;pointer-events:none}
+body:not(#_):not(#__) #dlBtn:hover::after{transform:translateX(120%)!important}
+body:not(#_):not(#__) #dlBtn:hover::before{animation:dl-drop .7s ease}
+@keyframes dl-drop{45%{transform:translateY(4px);opacity:.3}46%{transform:translateY(-5px)}}
+body:not(#_):not(#__) #q{height:42px!important;border-radius:999px!important;padding:0 18px 0 44px!important;color:var(--ux-ink)!important;border:1px solid var(--ux-line-2)!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%239a8f93%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M18%2011a7%207%200%201%201-14%200%207%207%200%200%201%2014%200M20%2020l-4-4%27/%3E%3C/svg%3E") 16px center/17px no-repeat,var(--ux-surface-2)!important;box-shadow:inset 0 2px 5px #0002!important;transition:border-color .25s,box-shadow .25s!important}
+body:not(#_):not(#__) #q:focus{border-color:var(--ux-accent)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--ux-accent) 22%,transparent)!important}
+@media (prefers-reduced-motion:reduce){body:not(#_):not(#__) #btnMusic1,body:not(#_):not(#__) #btnMusic2,body:not(#_):not(#__) #btnMusic1::before,body:not(#_):not(#__) #btnMusic2::before,body:not(#_):not(#__) #dlBtn::before{animation:none!important}body:not(#_):not(#__) #btnMusic1,body:not(#_):not(#__) #btnMusic2{box-shadow:0 0 12px var(--ux-accent)!important}}
 </style>
 </head>
 <body>
@@ -1650,8 +1681,8 @@ body:not(#_) #grid{gap:10px;padding-inline:10px}
 <div class="row">
 
 <button id="btnVideo" class="btn-sm" type="button" title="Xem thước phim ngày chung đôi">🎬 Thước phim</button>
-<button id="btnMusic1" class="btn-sm" type="button" title="Bật / tắt nhạc nền 1">🎵 Nhạc 1</button>
-<button id="btnMusic2" class="btn-sm" type="button" title="Bật / tắt nhạc nền 2">🎶 Nhạc 2</button>
+<button id="btnMusic1" class="btn-sm" type="button" title="Bật / tắt nhạc nền 1" aria-label="Bật nhạc nền 1">1</button>
+<button id="btnMusic2" class="btn-sm" type="button" title="Bật / tắt nhạc nền 2" aria-label="Bật nhạc nền 2">2</button>
 <a class="btn btn-sm" href="https://leminhminhthu.my.canva.site/ngaychungdoi" target="_blank" rel="noopener" title="Thiệp cưới" aria-label="Thiệp cưới">💌 Thiệp cưới</a>
 <button id="shareWeb" class="btn-sm" type="button" title="Chia sẻ web" aria-label="Chia sẻ web">🔗 Chia sẻ</button>
 <button id="dashFull" class="btn-sm" type="button" title="Toàn màn hình" aria-label="Toàn màn hình">⛶ Toàn màn hình</button>
@@ -1683,7 +1714,7 @@ body:not(#_) #grid{gap:10px;padding-inline:10px}
 <div class="row">
 <div class="seg" id="cats" role="group" aria-label="Chọn thư mục"><i aria-hidden="true"></i><button type="button" data-v="all" aria-pressed="false">Tất cả</button><button type="button" data-v="cuoi" aria-pressed="false">Cưới</button><button type="button" data-v="setup" aria-pressed="false">Setup</button><button type="button" data-v="pq" aria-pressed="false">Phú Quốc</button><button type="button" data-v="vuquy" aria-pressed="false">Vu Quy</button><button type="button" data-v="video" aria-pressed="false">Video</button></div>
 <input id="q" type="search" placeholder="Tìm tên ảnh (Ctrl K)" aria-label="Tìm theo tên ảnh">
-<button id="dlBtn" class="primary" type="button">Tải xuống</button>
+<button id="dlBtn" class="primary" type="button" title="Tải xuống" aria-label="Tải xuống">Tải xuống</button>
 </div>
 </div>
 </header>
@@ -1972,7 +2003,8 @@ const SONGS=[
 function updateMusicBtns(){
   SONGS.forEach(s=>{
     s.btn.classList.toggle('is-playing',s.playing);
-    s.btn.textContent=s.playing?(s===SONGS[0]?'Đang phát 1':'Đang phát 2'):(s===SONGS[0]?'Nhạc 1':'Nhạc 2');
+    s.btn.setAttribute('aria-pressed',s.playing);
+    s.btn.setAttribute('aria-label',(s.playing?'Tắt':'Bật')+' nhạc nền '+(s===SONGS[0]?1:2));
   });
 }
 window.onYouTubeIframeAPIReady=function(){
